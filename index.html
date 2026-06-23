@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
-        /* 基礎設定 */
+      
         body {
             margin: 0;
             padding: 0;
@@ -38,7 +38,7 @@
     gap: 25px; /* 稍微拉開下方按鈕的間距 */
     width: 100%; 
     max-width: 2000px; 
-    margin: 20px auto; /* 如果你想讓整個區塊在網頁居中，可以加上這行（可選） */
+    margin: 20px auto;
 }
 
         /* 2. 控制照片和資訊的水平排列 */
@@ -109,10 +109,10 @@
     display: flex;
     align-items: center;
     
-    /* ★關鍵 1：加上陰影，讓按鈕有立體感 */
+    /* 加上陰影，讓按鈕有立體感 */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
     
-    /* ★關鍵 2：設定所有屬性變動時都有 0.2 秒的平滑過渡 */
+    /* 設定所有屬性變動時都有 0.2 秒的平滑過渡 */
     transition: all 0.2s ease; 
     position: relative;
     top: 0;
@@ -121,7 +121,7 @@
 /* 懸停時（滑鼠移上去）：按鈕稍微往上飄，陰影變大，呈現「浮起」的效果 */
 .nav-btn:hover {
     background-color: #d1d1f7;
-    text-decoration: none; /* 移除原本的老土底線 */
+    text-decoration: none; 
     transform: translateY(-2px); /* 往上漂移 2px */
     box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
 }
@@ -133,7 +133,6 @@
 }
 
 
-/* ================= 3. 分頁切換的平滑滑動淡入 ================= */
 @keyframes slideUpFade {
     from {
         opacity: 0;
@@ -215,6 +214,39 @@ hr {
         opacity: 1;
         transform: translateX(0);
     }
+}
+
+/* 左側照片外包裝 */
+.profile-photo-wrapper {
+    position: relative;
+    padding: 12px; 
+    background: #080f1d;
+    border: 20px solid transparent;
+    border-image: url('https://img.icons8.com/illustrations/seamless/50/antique-gold-border.png') 35 repeat;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+    
+   
+    width: 250px;       /* 鎖定寬度為 250 像素 */
+    flex-shrink: 0;     /* 防止這個區塊被 Flexbox 壓縮 */
+}
+
+/* 確保裡面的照片乖乖待在外框內 */
+.profile-photo-wrapper img {
+    width: 100%;        /* 讓照片寬度完美填滿外框的 250px */
+    height: auto;       /* 高度自動等比例縮放，照片才不會變形 */
+    display: block;
+    border: 2px solid #5a4625;
+}
+
+.profile-card {
+    flex: 1;            /* 自動分攤剩下的所有右側空間 */
+    min-width: 300px;   /* 限制右側卡片最小不能低於 300 像素，避免文字被擠成一列*/
+    background: rgba(14, 26, 48, 0.75);
+    border: 16px solid transparent;
+    border-image: url('https://img.icons8.com/illustrations/seamless/50/antique-gold-border.png') 35 repeat;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
 }
 
     </style>
