@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人網站</title>
+    
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基礎設定 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Serif TC', serif;
+            background-color: #71cbf7; 
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 右側主要內容區塊 */
+        main {
+            flex: 1;
+            padding: 30px;
+            /* 1. 添加背景圖片 */
+            background-image: url('bg.png'); /* 替換為你的背景圖片路徑 */
+            background-size: cover; /* 讓背景圖片覆蓋整個區域 */
+            background-position: center; /* 將背景圖片置中 */
+            background-attachment: fixed; /* 讓背景圖片固定不捲動 */
+        }
+
+        /* 控制照片和資訊的排列（外層垂直排列） */
+       .home-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* 稍微拉開下方按鈕的間距 */
+    width: 100%; 
+    max-width: 2000px; 
+    margin: 20px auto; /* 如果你想讓整個區塊在網頁居中，可以加上這行（可選） */
+}
+
+        /* 2. 控制照片和資訊的水平排列 */
+        .profile-layout {
+    display: flex; 
+    gap: 40px; /* 放大：增加照片與文字之間的呼吸空間 */
+    align-items: stretch; 
+}
+
+        /* 3. 設定照片的樣式 */
+        .profile-photo {
+    border: 1px solid #b0b0b0; 
+    padding: 15px; /* 放大：讓外框白邊厚一點點，更有質感 */
+    background-color: #ffffff; 
+    border-radius: 8px; /* 稍微增加圓角 */
+    width: 1000px; 
+    flex-shrink: 0; 
+    box-sizing: border-box;
+    animation: slideInLeft 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+        .profile-photo img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #999; /* 仿舊的淡淡灰邊框 */
+        }
+
+        /* 4. 設定資訊的樣式 */
+        .profile-info {
+    background-image: url('bg2.png'); /* 替換為你的背景圖片路徑 */
+    background-size: cover; /* 讓背景圖片覆蓋整個區域 */
+    padding: 40px; /* ★放大：增加內襯間距，讓藍色方塊更飽滿 */
+    border-radius: 8px; 
+    color: #333333; 
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+.profile-info h1 {
+    font-size: 100px; /* 標題大小 */
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #281b1b; 
+}
+
+       .info-list p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-size: 50px; 
+}
+        /* 新的按鈕導覽列區塊（排在資訊下方） */
+        .nav-buttons {
+            display: flex;
+            gap: 15px; /* 按鈕之間的間距 */
+            margin-top: 5px;
+        }
+
+       .nav-btn {
+    background-color: #e6e6fa; 
+    border: 2px solid #b0b0b0;
+    padding: 12px 24px;
+    font-size: 50px;
+    font-weight: bold;
+    color: #0000ee;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    
+    /* ★關鍵 1：加上陰影，讓按鈕有立體感 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    
+    /* ★關鍵 2：設定所有屬性變動時都有 0.2 秒的平滑過渡 */
+    transition: all 0.2s ease; 
+    position: relative;
+    top: 0;
+}
+
+/* 懸停時（滑鼠移上去）：按鈕稍微往上飄，陰影變大，呈現「浮起」的效果 */
+.nav-btn:hover {
+    background-color: #d1d1f7;
+    text-decoration: none; /* 移除原本的老土底線 */
+    transform: translateY(-2px); /* 往上漂移 2px */
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 點擊時（按下滑鼠）：按鈕往下沉，陰影變小，模擬真實按鈕被按下去的動態 */
+.nav-btn:active {
+    transform: translateY(1px); /* 往下沉 1px */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 陰影縮小 */
+}
+
+
+/* ================= 3. 分頁切換的平滑滑動淡入 ================= */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* 從下方 20px 微微滑上來 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* 按鈕內的小圓點顏色 */
+        .nav-btn::before {
+            content: "●";
+            margin-right: 8px;
+            font-size: 80px;
+        }
+        .btn-1::before { color: #ffb6c1; } /* 首頁-粉紅 */
+        .btn-2::before { color: #32cd32; } /* 社團-綠 */
+        .btn-3::before { color: #00bfff; } /* 活動-藍 */
+
+        /* 內容區塊標題 */
+        h1 {
+            font-size: 100px;
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* 內容區塊隱藏與顯示的 CSS */
+        .content-section {
+            display: none; /* 預設全部隱藏 */
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block; /* 只有加上 .active 的區塊會顯示 */
+            display: block; 
+    /* ★將原本的 fadeIn 改為新的 slideUpFade，時間改為 0.5 秒更流暢 */
+    animation: slideUpFade 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* 簡單的切換動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .activity-list {
+    line-height: 2; /* 加大行高，讓閱讀更舒適 */
+    max-width: 1200px; /* 限制最大寬度，防止在大螢幕上字拉得太長 */
+    margin-bottom: 30px; /* 與下方按鈕保持合適的距離 */
+}
+.activity-list h3 {
+    font-size: 50px; /* ★放大：從預設大小放大到 30px */
+    color: #333333;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.activity-list p {
+    font-size:40px; 
+    color: #555555; /* 使用舒服的深灰色 */
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-left: 25px; /* 稍微往右縮排，讓排版更有層次感 */
+}
+
+hr {
+    border: 0;
+    border-top: 2px dashed #ccc; /* 改成淡淡的虛線會更精緻 */
+    margin: 30px 0;
+}
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px); /* 從左邊 50px 的地方滑進來 */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <main>
+        
+        <div id="home" class="content-section active">
+            <div class="home-container">
+                <div class="profile-layout">
+                    <div class="profile-photo">
+                        <img src="02.png" alt="我的頭像">
+                    </div>
+                    <div class="profile-info">
+                        <h1>我的個人首頁</h1>
+                        <div class="info-list">
+                            <p><strong>姓名：</strong> 許庭誼</p>
+                            <p><strong>生日：</strong> 2004年06月25日</p>
+                            <p>歡迎來到我的個人網站，點擊下方按鈕可以查看更多資訊！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn btn-1" onclick="switchTab('home')">首頁</button>
+                    <button class="nav-btn btn-2" onclick="switchTab('clubs')">參與過的社團</button>
+                    <button class="nav-btn btn-3" onclick="switchTab('activities')">參與過的活動</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="clubs" class="content-section">
+            <h1>參與過的社團</h1>
+            <div class="activity-list">
+                <h3>● 學生會</h3>
+                <p>自大一下學期開始到畢業，都在學生會學習各種技能</p>
+                <h3>● 部員、次長、副會長、會長</h3>
+                <p>算是一步一腳印地慢慢走過來，為了得到學長姐的認同做了很多努力</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn btn-1" onclick="switchTab('home')">首頁</button>
+                <button class="nav-btn btn-2" onclick="switchTab('clubs')">參與過的社團</button>
+                <button class="nav-btn btn-3" onclick="switchTab('activities')">參與過的活動</button>
+            </div>
+        </div>
+
+        <div id="activities" class="content-section">
+            <h1>參與過的活動</h1>
+            <div class="activity-list">
+                <h3>● 學校各大市集</h3>
+                <p>透過舉辦活動學習人情世故、危機處理、如何給出一份完美回答、隨機應變等等的能力</p>
+                <hr>
+                <h3>● 新生、校慶演唱會</h3>
+                <p>思考金流如何處理才是最優解、怎麼樣的卡司會讓同學買單、學習遇到學校的問題該怎麼處理</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn btn-1" onclick="switchTab('home')">首頁</button>
+                <button class="nav-btn btn-2" onclick="switchTab('clubs')">參與過的社團</button>
+                <button class="nav-btn btn-3" onclick="switchTab('activities')">參與過的活動</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function switchTab(sectionId) {
+            // 1. 隱藏所有內容區塊
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. 顯示被點擊的指定區塊
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
